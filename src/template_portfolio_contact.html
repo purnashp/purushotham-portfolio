@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .content {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        .info-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #06b6d4;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .label {
+            font-weight: bold;
+            color: #06b6d4;
+            display: inline-block;
+            width: 80px;
+        }
+        .message-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e5e9;
+            margin-top: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 New Portfolio Message</h1>
+        <p>You have received a new contact form submission</p>
+    </div>
+    
+    <div class="content">
+        <div class="info-card">
+            <p><span class="label">Name:</span> {{from_name}}</p>
+            <p><span class="label">Email:</span> <a href="mailto:{{from_email}}">{{from_email}}</a></p>
+            <p><span class="label">Subject:</span> {{subject}}</p>
+            <p><span class="label">Date:</span> {{date}}</p>
+        </div>
+        
+        <div class="message-box">
+            <h3 style="color: #06b6d4; margin-top: 0;">Message:</h3>
+            <p style="white-space: pre-line; line-height: 1.8;">{{message}}</p>
+        </div>
+        
+        <div style="margin-top: 25px; padding: 15px; background: #e8f5e8; border-radius: 8px;">
+            <p style="margin: 0; color: #2e7d32;">
+                <strong>💡 Quick Actions:</strong><br>
+                • <a href="mailto:{{from_email}}?subject=Re: {{subject}}&body=Hi {{from_name}},">Reply to {{from_name}}</a><br>
+                • <a href="https://wa.me/{{phone}}">Send WhatsApp Message</a><br>
+                • Add to contacts
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>This email was sent from your portfolio contact form at {{time}}</p>
+        <p>© 2024 Maipati Purushotham - Full Stack Developer</p>
+    </div>
+</body>
+</html>
